@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D9488">
+<title>우리 집 낙상 ZERO</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{--ink:#0F172A;--sub:#475569;--bg:#F4FBF9;--teal:#0D9488;--deep:#0F766E;--yes:#059669;--warn:#D97706;--warn-bg:#FFFBEB;--line:#D5E9E4;--shadow:0 10px 30px rgba(13,148,136,.08)}
+*{box-sizing:border-box;margin:0;padding:0;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent}
+html{font-size:18px;background:#E3F3EF;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.large{font-size:21.24px}
+body{font-family:'Pretendard Variable','Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:1rem;line-height:1.55;color:var(--ink)}
+button,textarea,input{font:inherit;color:inherit}
+:focus{outline:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{box-shadow:0 0 0 4px rgba(13,148,136,.55)}
+svg{flex:none}
+.shell{position:relative;max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);box-shadow:0 0 50px rgba(15,118,110,.14);display:flex;flex-direction:column;overflow:hidden}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;line-height:1.25;color:var(--deep)}
+#font{flex:none;width:auto;white-space:nowrap;min-height:44px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--teal);background:#F0FDFA;color:var(--deep);font-size:.85rem;font-weight:700;cursor:pointer}
+.shell[data-view=home] header{position:absolute;left:0;right:0;background:rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.22)}
+.shell[data-view=home] .logo{color:#fff}
+.shell[data-view=home] #font{background:rgba(255,255,255,.95);border-color:#fff}
+
+main{flex:1}
+.pad{padding:22px 18px}
+button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;padding:8px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-weight:700;line-height:1.3;cursor:pointer;text-align:center}
+button:disabled{opacity:.42;cursor:default}
+.primary{min-height:60px;border:0;color:#fff;background:linear-gradient(135deg,#0D9488 0%,#059669 55%,#0F766E 100%);box-shadow:0 8px 20px rgba(13,148,136,.28);font-size:1.15rem;font-weight:800}
+.soft{background:#F0FDFA;border-color:var(--teal);color:var(--deep)}
+.text-btn{min-height:44px;border:0;background:transparent;color:var(--sub);font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:22px}
+
+.hero{position:relative;overflow:hidden;color:#fff;padding:96px 20px 74px;text-align:center;background:linear-gradient(rgba(4,47,46,.14),rgba(4,47,46,.14)),linear-gradient(135deg,#0D9488 0%,#10B981 55%,#0F766E 100%)}
+.pattern{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.hero>.in{position:relative}
+.badge{white-space:nowrap;display:inline-block;padding:4px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.14);font-size:.82rem;font-weight:700}
+.hero h1{margin:16px 0 12px;font-size:1.72rem;line-height:1.38;font-weight:800;text-shadow:0 2px 12px rgba(4,47,46,.28)}
+.hero p{font-size:.94rem;font-weight:500;text-shadow:0 1px 8px rgba(4,47,46,.35)}
+.steps{display:flex;gap:8px;list-style:none;margin-top:30px}
+.steps li{flex:1;padding:0 2px 9px;border-bottom:2px solid rgba(255,255,255,.42);font-size:.8rem;font-weight:700}
+.steps li:first-child{border-bottom-color:#fff}
+.action{position:relative;margin:-48px 16px 0}
+.action h2{font-size:1.05rem;margin-bottom:10px}
+.segment{display:flex;gap:6px;padding:6px;margin-bottom:16px;border-radius:18px;background:#ECF7F4}
+.segment button{flex:1;flex-direction:column;gap:2px;min-height:76px;padding:8px 4px;border:2px solid transparent;border-radius:14px;background:transparent;color:var(--sub);font-size:1rem}
+.segment button span{font-size:.76rem;font-weight:600}
+.segment button[aria-pressed=true]{background:#fff;border-color:var(--teal);color:var(--deep);box-shadow:0 4px 12px rgba(13,148,136,.16)}
+.after{padding:14px 16px 0}
+.home-footer{position:static;margin:24px 16px 0;padding:18px 4px 28px;border-top:1px solid var(--line);font-size:.8rem;color:var(--sub)}
+.home-footer .notice{display:flex;gap:9px;margin-bottom:10px;color:var(--ink);font-weight:600;font-size:.85rem}
+.home-footer .notice svg{color:var(--deep)}
+a{color:var(--deep);text-underline-offset:3px}
+
+.meta>span{white-space:nowrap}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-weight:800}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:#DDF4EE;color:#115E59;font-size:.85rem;font-weight:700}
+.bar{height:10px;border-radius:99px;background:#D9ECE7;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0D9488,#10B981)}
+.question{text-align:center;padding:14px 14px 18px}
+.figure{margin-bottom:12px}
+.figure .art,.figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;object-fit:contain;background:#ECFDF5}
+.figure figcaption{margin-top:5px;font-size:.74rem;font-weight:600;color:var(--sub)}
+.kakao{min-height:64px;border:0;background:#FEE500;color:#191919;font-size:1.08rem;font-weight:800;box-shadow:0 8px 20px rgba(180,150,0,.25)}
+.question h1{font-size:1.4rem;line-height:1.45;font-weight:800;margin-bottom:14px}
+.answers{margin-top:18px}
+.answers .yes,.answers .no{min-height:60px;font-size:1.12rem;font-weight:800;border-width:2.5px}
+.answers .yes{border-color:var(--yes);color:#047857;background:#ECFDF5}
+.answers .no{border-color:var(--warn);color:#92400E;background:var(--warn-bg)}
+.answers .yes[aria-pressed=true]{background:var(--yes);color:#fff;border-color:#065F46;box-shadow:0 0 0 4px rgba(5,150,105,.25)}
+.answers .no[aria-pressed=true]{background:var(--warn);color:#fff;border-color:#92400E;box-shadow:0 0 0 4px rgba(217,119,6,.28)}
+.answers .na{width:auto;align-self:center;min-height:44px;padding:4px 18px;font-size:.86rem;font-weight:500;color:var(--sub);background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.answers .na[aria-pressed=true]{background:#E2E8F0;border-color:#64748B;color:var(--ink);font-weight:700}
+.move{display:flex;gap:12px;margin-top:24px}
+.move button{flex:1;min-height:48px;border-radius:14px;font-size:1rem}
+.move .forward{background:var(--deep);border-color:var(--deep);color:#fff}
+
+.summary{color:#fff;text-align:center;padding:26px 16px 30px;background:linear-gradient(rgba(4,47,46,.16),rgba(4,47,46,.16)),linear-gradient(135deg,#0D9488 0%,#10B981 55%,#0F766E 100%)}
+.summary h1{font-size:1.4rem;margin:6px 0 16px}
+.counts{display:flex;gap:8px}
+.counts div{flex:1;padding:12px 2px;border-radius:16px;background:#fff;color:var(--ink);font-size:.76rem;font-weight:700}
+.counts strong{display:block;font-size:2.1rem;line-height:1.15;font-weight:800}
+.counts .ok strong{color:var(--yes)}
+.counts .bad{background:var(--warn-bg)}
+.counts .bad strong{color:#B45309}
+.summary p{font-size:.8rem;margin-top:12px;font-weight:600}
+.summary .progress{font-size:.95rem;font-weight:800}
+.section-title{font-size:1.15rem;margin:0 2px 12px}
+.issue{margin-bottom:14px;padding:20px}
+.issue h3{font-size:1.18rem;margin:10px 0 12px}
+.why,.fix{padding:12px 14px;border-radius:14px;margin-bottom:10px;font-size:.95rem}
+.why{background:var(--warn-bg);border-left:4px solid var(--warn)}
+.fix{background:#ECFDF5;border-left:4px solid var(--yes)}
+.why b,.fix b{display:block;font-size:.82rem;margin-bottom:2px}
+.why b{color:#92400E}.fix b{color:#047857}
+.source{display:inline-block;padding:2px 10px;border-radius:8px;background:#F1F5F9;color:var(--sub);font-size:.72rem;font-weight:600}
+.done{display:flex;align-items:center;gap:12px;min-height:54px;margin-top:14px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;font-weight:700;cursor:pointer}
+.done input{width:1.5rem;height:1.5rem;flex:none;accent-color:var(--yes)}
+.done:has(input:checked){background:#ECFDF5;border-color:var(--yes)}
+.emergency{margin-top:24px;padding:14px 16px;border-radius:14px;background:#FEF2F2;color:#991B1B;font-weight:700;font-size:.88rem}
+textarea{width:100%;min-height:180px;padding:12px;border:1.5px solid var(--line);border-radius:14px;font-size:.85rem}
+
+.learn h1{font-size:1.4rem;margin-bottom:14px}
+.learn h2{font-size:1.1rem;margin-bottom:10px}
+.learn ul{padding-left:1.2em}
+.learn .card{margin:14px 0}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100% - 32px));padding:13px 18px;border-radius:14px;background:#0F172A;color:#fff;font-size:.88rem;font-weight:600;text-align:center;z-index:9;box-shadow:0 12px 30px rgba(15,23,42,.28)}
+.toast:empty{display:none}
+@media(min-width:520px){body{padding:24px 0}.shell{min-height:calc(100vh - 48px);border-radius:30px}}
+@media(max-width:350px){.pad{padding:18px 12px}.card{padding:18px 14px}.action{margin-left:10px;margin-right:10px}}
+</style>
+</head>
+<body>
+<div class="shell" data-view="home">
+  <header>
+    <span class="logo" id="logo"></span>
+    <button id="font" type="button" aria-pressed="false">글씨 크게</button>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="toast" id="status" role="status" aria-live="polite"></div>
+<noscript>이 앱을 사용하려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
+<script>
+/* 카카오 JavaScript SDK를 연결할 때 사용할 설정 자리 */
+// const KAKAO_JS_KEY = '여기에_키_입력';
+// Kakao.init(KAKAO_JS_KEY);
+
+/* 점검 데이터
+   illustration: 기본 SVG 그림 이름
+   imageSrc: 직접 만든 그림을 쓰려면 경로 입력 (예: "images/q1.png"). 비우면 SVG가 표시됩니다. */
+const DATA={
+"quick":[
+{"id": "q0", "area": "현관·복도", "title": "현관 장애물", "q": "현관 입구에 걸려 넘어질 물건이 없나요?", "why": "신발, 우산, 상자 등에 발이 걸려 넘어질 수 있습니다.", "fix": "신발, 우산, 상자 등 발에 걸리는 물건을 치워 주세요.", "source": "CDC STEADI", "illustration": "entranceClutter", "imageSrc": ""},
+{"id": "q1", "area": "현관·복도", "title": "문턱과 경사", "q": "현관과 복도에 발이 걸리는 문턱이 없나요?", "why": "발을 높이 들기 어려우면 작은 문턱에도 걸릴 수 있습니다.", "fix": "가족의 도움을 받아 문턱을 제거하거나 안전한 경사판을 설치해 주세요.", "source": "질병관리청", "illustration": "threshold", "imageSrc": ""},
+{"id": "q2", "area": "현관·복도", "title": "어두운 조명", "q": "현관과 복도가 밝나요?", "why": "어두운 곳에서는 물건이나 문턱을 알아보기 어렵습니다.", "fix": "밝은 전등이나 센서등을 설치해 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "hallLight", "imageSrc": ""},
+{"id": "q3", "area": "거실·침실", "title": "바닥 전선", "q": "거실 바닥에 발이 걸리는 전선이 없나요?", "why": "늘어진 선에 발이 걸려 넘어질 수 있습니다.", "fix": "전선을 벽 쪽으로 정리하고 고정해 주세요.", "source": "CDC STEADI", "illustration": "cord", "imageSrc": ""},
+{"id": "q4", "area": "거실·침실", "title": "카펫", "q": "거실과 침실의 카펫이 밟아도 밀리지 않나요?", "why": "젖은 발로 밟은 깔개가 밀리면 넘어질 수 있습니다.", "fix": "미끄러운 카펫은 고정하거나 제거해 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "rug", "imageSrc": ""},
+{"id": "q5", "area": "거실·침실", "title": "야간 조명 부족", "q": "밤에도 침대에서 화장실로 가는 길이 밝나요?", "why": "어둠 속에서 스위치를 찾다가 넘어질 수 있습니다.", "fix": "침대에서 화장실까지 이동하는 길에 야간등을 설치해 주세요.", "source": "CDC STEADI", "illustration": "nightPath", "imageSrc": ""},
+{"id": "q6", "area": "욕실·화장실", "title": "미끄러운 바닥", "q": "화장실 바닥에 미끄럼 방지 매트나 스티커가 있나요?", "why": "물기가 있는 화장실 바닥에서는 미끄러지기 쉽습니다.", "fix": "미끄럼 방지 매트를 안전하게 고정하거나 미끄럼 방지 시설을 설치해 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "bathMat", "imageSrc": ""},
+{"id": "q7", "area": "욕실·화장실", "title": "안전손잡이 부족", "q": "화장실 벽이나 변기 옆에 안전손잡이가 있나요?", "why": "앉았다 일어나거나 욕조에 드나들 때 지탱할 곳이 없으면 넘어질 수 있습니다.", "fix": "변기와 샤워 공간에 튼튼한 안전손잡이를 설치해 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "grabBar", "imageSrc": ""},
+{"id": "q8", "area": "욕실·화장실", "title": "바닥 물기", "q": "욕실을 쓰고 난 뒤 바닥의 물기를 닦나요?", "why": "물기가 있는 화장실 바닥에서는 미끄러지기 쉽습니다.", "fix": "욕실 사용 후 바닥의 물기를 제거해 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "wetBath", "imageSrc": ""},
+{"id": "q9", "area": "주방", "title": "미끄러운 바닥", "q": "주방 바닥이 마르고 미끄럽지 않나요?", "why": "물이나 기름이 있는 바닥에서는 미끄러지기 쉽습니다.", "fix": "바닥에 흘린 물이나 기름을 바로 닦아 주세요.", "source": "질병관리청", "illustration": "kitchenSpill", "imageSrc": ""},
+{"id": "q10", "area": "주방", "title": "높은 수납장", "q": "주방에서 높은 곳의 물건을 꺼낼 일이 거의 없나요?", "why": "까치발을 하거나 의자에 올라가면 균형을 잃을 수 있습니다.", "fix": "자주 사용하는 물건은 손이 쉽게 닿는 높이에 보관해 주세요.", "source": "CDC STEADI", "illustration": "highCabinet", "imageSrc": ""},
+{"id": "q11", "area": "주방", "title": "이동 통로 장애물", "q": "주방 통로에 발이 걸릴 물건이 없나요?", "why": "통로의 물건에 걸리거나 부딪혀 넘어질 수 있습니다.", "fix": "이동할 때 걸리지 않도록 물건을 정리해 주세요.", "source": "CDC STEADI", "illustration": "kitchenClutter", "imageSrc": ""}
+],
+"full":[
+{"id": "p0", "area": "현관·계단", "title": "안전손잡이", "q": "현관 입구에 안전손잡이가 있나요?", "why": "신발을 신고 벗거나 문턱을 넘을 때 지탱할 곳이 없으면 균형을 잃기 쉽습니다.", "fix": "현관 벽에 체중을 지탱할 수 있는 안전손잡이를 단단히 설치해 주세요.", "source": "일반 원리(보충)", "illustration": "entranceRail", "imageSrc": ""},
+{"id": "p1", "area": "현관·계단", "title": "현관 장애물", "q": "현관 입구에 걸려 넘어질 물건이 없나요?", "why": "신발, 우산, 상자 등에 발이 걸려 넘어질 수 있습니다.", "fix": "신발장을 정리하고 통로와 바닥의 물건을 치워 주세요.", "source": "CDC STEADI", "illustration": "entranceClutter", "imageSrc": ""},
+{"id": "p2", "area": "현관·계단", "title": "계단 안전시설", "q": "계단에 미끄럼 방지 시설이나 안전손잡이가 있나요?", "why": "계단이 미끄럽거나 잡을 곳이 없으면 넘어지거나 떨어질 수 있습니다.", "fix": "미끄럼 방지 패드를 붙이고 가능하면 양쪽에 튼튼한 손잡이를 설치해 주세요. 헐거운 카펫은 고정하거나 치워 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "stairs", "imageSrc": ""},
+{"id": "p3", "area": "거실", "title": "바닥 전선", "q": "거실 바닥에 발이 걸리는 전선이 없나요?", "why": "늘어진 선에 발이 걸려 넘어질 수 있습니다.", "fix": "선을 벽 쪽에 붙여 고정하고, 통로를 가로지르는 선은 치워 주세요.", "source": "CDC STEADI", "illustration": "cord", "imageSrc": ""},
+{"id": "p4", "area": "거실", "title": "통로 장애물", "q": "거실 통로에 책이나 상자, 가구 같은 장애물이 없나요?", "why": "통로의 물건에 걸리거나 부딪혀 넘어질 수 있습니다.", "fix": "통로를 넓게 비우고 낮은 탁자는 걷는 길에서 치워 주세요.", "source": "CDC STEADI", "illustration": "livingClutter", "imageSrc": ""},
+{"id": "p5", "area": "거실", "title": "문턱과 경사", "q": "거실 통로에 문턱이나 경사가 없나요?", "why": "발을 높이 들기 어려우면 작은 문턱에도 걸릴 수 있습니다.", "fix": "가능하면 가족의 도움을 받아 문턱을 없애거나 안전하게 고정한 완만한 경사판으로 높이 차를 줄여 주세요.", "source": "질병관리청", "illustration": "threshold", "imageSrc": ""},
+{"id": "p6", "area": "주방", "title": "주방 바닥", "q": "주방 바닥이 마르고 미끄럽지 않나요?", "why": "물이나 기름이 있는 바닥에서는 미끄러지기 쉽습니다.", "fix": "물과 기름을 바로 닦아 주세요. 매트를 쓴다면 미끄럽지 않게 고정해 주세요.", "source": "질병관리청", "illustration": "kitchenSpill", "imageSrc": ""},
+{"id": "p7", "area": "주방", "title": "높은 수납장", "q": "주방에서 높은 곳의 물건을 꺼낼 일이 거의 없나요?", "why": "까치발을 하거나 의자에 올라가면 균형을 잃을 수 있습니다.", "fix": "자주 쓰는 물건은 허리 높이 선반으로 옮겨 주세요. 높은 곳의 물건은 가급적 가족에게 부탁하세요.", "source": "CDC STEADI", "illustration": "highCabinet", "imageSrc": ""},
+{"id": "p8", "area": "화장실", "title": "화장실 안전손잡이", "q": "화장실 벽이나 변기 옆에 안전손잡이가 있나요?", "why": "앉았다 일어나거나 욕조에 드나들 때 지탱할 곳이 없으면 넘어질 수 있습니다.", "fix": "변기 옆과 샤워 공간 벽에 체중을 견디는 손잡이를 설치해 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "grabBar", "imageSrc": ""},
+{"id": "p9", "area": "화장실", "title": "미끄럼 방지 시설", "q": "화장실 바닥에 미끄럼 방지 매트나 스티커가 있나요?", "why": "물기가 있는 화장실 바닥에서는 미끄러지기 쉽습니다.", "fix": "미끄럼 방지 매트나 스티커를 고정하고, 사용 후 물기를 닦아 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "bathMat", "imageSrc": ""},
+{"id": "p10", "area": "화장실", "title": "문 앞 깔개", "q": "화장실 문 앞 깔개는 밟아도 밀리지 않나요?", "why": "젖은 발로 밟은 깔개가 밀리면 넘어질 수 있습니다.", "fix": "미끄럼 방지 깔개를 쓰거나, 미끄럼 방지 받침으로 깔개를 고정해 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "doorMat", "imageSrc": ""},
+{"id": "p11", "area": "침실", "title": "침대 높이", "q": "침대에 앉았을 때 발바닥이 바닥에 닿나요?", "why": "침대가 너무 높거나 낮으면 일어설 때 불안정할 수 있습니다.", "fix": "앉았을 때 발바닥이 바닥에 닿도록 침대 높이를 조절해 주세요.", "source": "일반 원리(보충)", "illustration": "bedHeight", "imageSrc": ""},
+{"id": "p12", "area": "침실", "title": "침대 옆 탁자", "q": "침대 옆에 자주 쓰는 물건을 둘 작은 탁자가 있나요?", "why": "물건을 집으려고 몸을 뻗거나 일어서다 균형을 잃을 수 있습니다.", "fix": "안경, 약, 물, 전화기 등은 손이 닿는 침대 옆 탁자에 두세요.", "source": "일반 원리(보충)", "illustration": "bedTable", "imageSrc": ""},
+{"id": "p13", "area": "침실", "title": "침대 옆 지지대", "q": "침대 옆에 일어설 때 잡을 수 있는 안전손잡이나 지지대가 있나요?", "why": "침대에서 일어날 때 지탱할 곳이 없으면 넘어질 수 있습니다.", "fix": "가족이나 전문가와 상의해 안전하게 고정되는 손잡이나 지지대를 마련해 주세요.", "source": "일반 원리(보충)", "illustration": "bedRail", "imageSrc": ""},
+{"id": "p14", "area": "조명", "title": "실내 밝기", "q": "거실, 방, 화장실 등 집 안 조명이 밝나요?", "why": "어두운 곳에서는 물건이나 문턱을 알아보기 어렵습니다.", "fix": "더 밝은 전구로 교체하고 예비 전구를 준비해 주세요.", "source": "질병관리청 · CDC STEADI", "illustration": "roomLight", "imageSrc": ""},
+{"id": "p15", "area": "조명", "title": "침대 옆 조명", "q": "침대에서 손을 뻗어 바로 켤 수 있는 조명이 있나요?", "why": "어둠 속에서 스위치를 찾다가 넘어질 수 있습니다.", "fix": "침대 가까이에 조명을 두거나 야간등을 켜 두세요.", "source": "CDC STEADI", "illustration": "bedLamp", "imageSrc": ""},
+{"id": "p16", "area": "조명", "title": "센서 조명", "q": "현관 입구나 계단에 자동 센서 조명이 있나요?", "why": "어두운 현관이나 계단에서 발을 헛디딜 수 있습니다.", "fix": "현관, 계단, 화장실로 가는 길에 센서 조명 설치를 고려해 주세요.", "source": "질병관리청", "illustration": "sensorLight", "imageSrc": ""},
+{"id": "p17", "area": "의복", "title": "옷과 바짓단", "q": "무겁거나 바짓단이 끌리지 않는, 몸에 맞는 옷을 입나요?", "why": "끌리는 옷자락을 밟고 넘어질 수 있습니다.", "fix": "몸에 맞는 옷을 입고 끌리는 바짓단은 줄여 주세요.", "source": "일반 원리(보충)", "illustration": "clothes", "imageSrc": ""},
+{"id": "p18", "area": "의복", "title": "신발", "q": "끈이 없고 발에 맞으며 바닥이 미끄럽지 않은 신발을 신나요?", "why": "맞지 않거나 미끄러운 신발은 걸리거나 미끄러지기 쉽습니다.", "fix": "발에 잘 맞고 바닥에 미끄럼 방지 처리가 된 신발을 신으세요. 끈이 풀리기 쉬운 신발은 피하세요.", "source": "질병관리청", "illustration": "shoes", "imageSrc": ""},
+{"id": "p19", "area": "의복", "title": "실내 양말과 슬리퍼", "q": "실내에서 미끄럼 방지 양말이나 슬리퍼를 신나요?", "why": "마루와 장판에서는 맨발이나 일반 양말이 미끄러울 수 있습니다.", "fix": "미끄럼 방지 양말이나 발에 잘 맞는 미끄럼 방지 실내화를 신으세요.", "source": "질병관리청 · 일반 원리(보충)", "illustration": "socks", "imageSrc": ""},
+{"id": "p20", "area": "의복", "title": "시력과 안경", "q": "앞이 잘 보이고, 안경을 쓴다면 도수가 맞고 깨끗한가요?", "why": "잘 보이지 않으면 물건이나 문턱을 놓치기 쉽습니다.", "fix": "안경을 깨끗이 닦고, 잘 보이지 않으면 시력과 안경 도수를 확인하세요.", "source": "질병관리청", "illustration": "glasses", "imageSrc": ""}
+]
+};
+
+/* ───────── 예시 그림 (인라인 SVG) ─────────
+   공통 그림체: 파스텔 민트·에메랄드, 둥근 선, 살펴볼 곳은 주황색 + 점선 동그라미 */
+const ART=(()=>{
+const INK='#115E59',MINT='#CCFBF1',MINT2='#99E2CF',EM='#34D399',TEAL='#0D9488',OR='#FB923C',ORL='#FFEDD5',SKIN='#FFD9BC',SUN='#FDE68A',W='#fff';
+const r=(x,y,w,h,f=W,rx=6,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${a}/>`;
+const c=(x,y,n,f=W,a='')=>`<circle cx="${x}" cy="${y}" r="${n}" fill="${f}" ${a}/>`;
+const p=(d,f='none',a='')=>`<path d="${d}" fill="${f}" ${a}/>`;
+const l=(d,color=INK,w=3,a='')=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" ${a}/>`;
+const glow=d=>p(d,SUN,'stroke="none" opacity=".6"');
+const ring=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="7 8"/>`;
+const scene=(body,night)=>`<svg class="art" viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="${night?'#1F5F63':'#ECFDF5'}"/><rect y="140" width="320" height="40" fill="${night?'#2D7474':'#D6F3E8'}"/><path d="M0 140H320" stroke="${night?'#99E2CF':'#99CFC0'}" stroke-width="3"/><g stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+const shoe=(x,y,f=TEAL)=>p(`M${x} ${y}v-17h13l8 8q17 1 17 9z`,f);
+const box=(x,y,w,h)=>r(x,y,w,h,ORL,4)+r(x+w/2-6,y,12,h/2.4,OR,2);
+const door=(x,f=W)=>r(x,32,62,108,f,4)+c(x+50,90,4,TEAL);
+const sofa=x=>r(x,78,88,46,MINT2,14)+r(x-8,100,22,36,EM,10)+r(x+74,100,22,36,EM,10)+r(x+10,106,68,28,MINT,8)+l(`M${x+4} 136v8M${x+84} 136v8`);
+const bed=(x,w=130)=>r(x,62,14,78,TEAL,5)+r(x+12,100,w,24,W,8)+r(x+18,86,34,18,MINT,8)+p(`M${x+60} 100h${w-52}q8 0 8 8v16h-${w-44}z`,EM)+l(`M${x+16} 124v16M${x+w+6} 124v16`);
+const table=(x,y=108)=>r(x,y,56,8,MINT2,3)+l(`M${x+8} ${y+8}V140M${x+48} ${y+8}V140`);
+const tub=x=>p(`M${x} 96h110v18q0 22-24 22h-62q-24 0-24-22z`,W)+r(x-6,90,122,10,MINT2,5)+l(`M${x+22} 136v6M${x+88} 136v6`);
+const toilet=x=>r(x,62,28,46,W,6)+p(`M${x+8} 104h52q0 22-26 22h-12z`,W)+r(x+16,124,20,16,W,3)+r(x+24,98,40,8,MINT2,4);
+const counter=(x,w=120)=>r(x,82,w,58,W,4)+r(x-4,76,w+8,10,TEAL,4)+l(`M${x+w/2} 90v46M${x+w/2-12} 106v8M${x+w/2+12} 106v8`)+r(x+20,58,36,18,MINT2,5)+l(`M${x+14} 62h6M${x+56} 62h6`);
+const lamp=(x,y)=>p(`M${x-18} ${y}l8-24h20l8 24z`,OR)+l(`M${x} ${y}v16M${x-12} ${y+18}h24`);
+const drop=(x,y,f='#7DD3FC')=>p(`M${x} ${y}q9 11 9 16a9 9 0 0 1-18 0q0-5 9-16z`,f);
+
+return {
+entranceClutter:()=>scene(door(28)+shoe(112,158)+shoe(148,172,OR)+box(196,112,44,40)+l('M252 166l48-24',OR,7)+l('M296 140q12-4 10 10')+ring(196,148,112,29)),
+entranceRail:()=>scene(door(70)+l('M160 58v68',OR,11)+l('M150 60h10M150 124h10')+r(214,106,66,12,MINT2,4)+l('M222 118v22M272 118v22')+shoe(228,140)+ring(160,92,26,50)),
+threshold:()=>scene(r(92,24,136,116,MINT,4)+r(108,40,104,100,W,2)+r(96,128,128,16,OR,4)+l('M54 68l10 58',TEAL,14)+shoe(58,140,MINT2)+ring(160,136,80,22)),
+hallLight:()=>scene(glow('M146 38h28l56 102H90z')+l('M0 0l90 46v94M320 0l-90 46v94M90 46h140')+r(136,80,48,60,W,3)+c(172,112,3,TEAL)+l('M160 0v18')+p('M140 38q0-20 20-20t20 20z',OR)+ring(160,30,38,26)),
+sensorLight:()=>scene(glow('M148 42h24l52 98H96z')+door(129)+r(143,8,34,20,OR,6)+c(160,32,7,SUN)+l('M126 14q-10 8 0 18M194 14q10 8 0 18M112 10q-16 12 0 28M208 10q16 12 0 28',TEAL)+ring(160,22,30,22),true),
+cord:()=>scene(sofa(30)+lamp(276,108)+r(272,126,8,14,TEAL,2)+l('M276 138C254 178 232 142 204 162S150 182 132 158S96 148 80 164',OR,6)+r(62,156,20,16,W,3)+ring(178,160,76,19)),
+rug:()=>scene(sofa(34)+p('M110 148h150l26 26H84z',OR)+p('M260 148l26 26l-44-8q14-4 18-18z',ORL)+l('M130 160h90',W,4)+ring(260,160,40,24)),
+livingClutter:()=>scene(sofa(26)+table(142,120)+r(150,108,38,12,OR,3)+r(154,96,32,12,MINT,3)+box(218,124,40,36)+r(266,146,36,12,W,2)+r(270,136,30,10,OR,2)+ring(224,140,90,38)),
+nightPath:()=>scene(bed(20,104)+door(232,MINT)+c(263,62,11,W)+drop(263,52)+[158,188,218].map(x=>c(x,152,15,SUN,'stroke="none" opacity=".4"')+c(x,152,7,OR)).join('')+p('M58 28a18 18 0 1 0 22 24a22 22 0 0 1-22-24z',SUN)+ring(188,152,54,20),true),
+bathMat:()=>scene(tub(178)+l('M290 90V34h-24')+p('M250 34h30l-4 12h-22z',MINT2)+p('M58 146h126l14 28H44z',OR)+[72,96,120,144,168].map(x=>c(x,154,3,W,'stroke="none"')+c(x-5,166,3,W,'stroke="none"')).join('')+ring(121,160,92,19)),
+grabBar:()=>scene(toilet(70)+l('M160 76h76v-34',OR,11)+l('M160 76v-8M222 76v8M236 42h10')+r(266,60,28,36,W,4)+r(270,82,20,30,MINT,2)+ring(198,66,62,38)),
+wetBath:()=>scene(tub(30)+drop(178,140)+p('M150 164q26-14 58 0q-26 14-58 0z','#BAE6FD')+p('M102 160q18-10 36 0q-18 10-36 0z','#BAE6FD')+l('M268 36l-30 112',TEAL,6)+r(208,146,56,12,OR,4)+ring(160,159,70,20)),
+doorMat:()=>scene(door(129,MINT)+drop(160,54)+p('M108 145h104l14 27H94z',OR)+[122,146,170,194].map(x=>c(x,153,3,W,'stroke="none"')+c(x+6,163,3,W,'stroke="none"')).join('')+shoe(236,170,TEAL)+ring(160,158,78,21)),
+kitchenSpill:()=>scene(counter(30)+p('M164 160q10-18 36-11q34-8 42 8q10 16-30 16q-48 4-48-13z',OR)+c(250,152,5,OR)+r(258,100,24,40,MINT,6)+r(264,88,12,12,TEAL,2)+ring(204,159,60,20)),
+highCabinet:()=>scene(r(168,14,128,56,W,6)+l('M232 14v56')+r(188,42,22,28,OR,5)+r(116,112,48,8,MINT2,3)+l('M122 120l-6 30M158 120l6 30M122 120V78')+l('M132 112l4-12M148 112l-2-12',TEAL,9)+r(126,66,28,36,EM,12)+c(138,50,14,SKIN)+l('M150 74l30-16',SKIN,9)+ring(199,54,27,30)),
+kitchenClutter:()=>scene(counter(26)+box(176,120,42,38)+p('M232 132h34l6 36h-46z',MINT2)+l('M240 132q9-20 18 0')+r(282,126,18,40,OR,7)+r(286,116,10,10,TEAL,2)+ring(238,146,78,34)),
+stairs:()=>scene(p('M70 140v-22h46V96h46V74h46V52h70v88z',MINT2)+[[70,118],[116,96],[162,74],[208,52]].map(([x,y])=>r(x,y-3,30,8,OR,3)).join('')+l('M62 84L220 8h50',OR,9)+l('M84 74v44M178 29v45')+ring(150,48,62,46)),
+bedHeight:()=>scene(bed(24,140)+l('M184 100h30v38',TEAL,13)+r(168,56,30,46,EM,12)+c(183,39,15,SKIN)+l('M188 68l18 26',SKIN,8)+shoe(208,142,OR)+ring(226,134,34,20)),
+bedTable:()=>scene(bed(20,126)+table(204,100)+r(212,80,14,20,MINT,3)+r(232,74,12,26,OR,3)+c(256,92,6)+c(272,92,6)+l('M262 92h4')+ring(240,90,52,32)),
+bedRail:()=>scene(bed(24,140)+l('M206 10v128',OR,11)+l('M206 82h28v30h-28',OR,8)+r(188,136,36,8,TEAL,3)+r(188,4,36,8,TEAL,3)+ring(214,82,42,70)),
+roomLight:()=>scene(glow('M140 44h40l64 96H76z')+sofa(30)+r(230,50,62,52,SUN,4)+l('M261 50v52M230 76h62')+l('M160 0v24')+p('M136 46q0-24 24-24t24 24z',OR)+c(160,50,8,SUN)+l('M124 56l-14 8M196 56l14 8M160 66v12',OR)+ring(160,40,56,34)),
+bedLamp:()=>scene(bed(22,126)+c(242,68,42,SUN,'stroke="none" opacity=".4"')+table(214,104)+lamp(242,86)+l('M118 94q42-26 92-6',SKIN,10)+ring(242,78,34,34),true),
+clothes:()=>scene(c(160,30,17,SKIN)+p('M138 50h44l20 40l-12 6l-10-18v26h-40V78l-10 18l-12-6z',EM)+p('M140 104h40l4 34h-18l-6-24l-6 24h-18z',TEAL)+l('M136 138h18M166 138h18',OR,7)+shoe(122,158,W)+shoe(166,158,W)+l('M234 60l12 12l26-28',TEAL,6)+ring(160,138,50,16)),
+shoes:()=>scene([[34,0],[174,10]].map(([x,d])=>p(`M${x} ${126+d}V${76+d}q14-8 30 0q8 16 34 20q28 4 30 30z`,MINT2)+r(x+22,93+d,36,11,TEAL,5)+r(x-4,126+d,104,15,OR,7)+l(`M${x+12} ${141+d}v5M${x+34} ${141+d}v5M${x+56} ${141+d}v5M${x+78} ${141+d}v5`)).join('')+ring(84,135,64,20)+ring(224,145,64,20)),
+socks:()=>scene([[70,0],[174,6]].map(([x,d])=>p(`M${x} ${28+d}h40v68l34 20q18 14 4 30q-12 12-32 2L${x+8} ${124+d}q-8-6-8-18z`,MINT2)+r(x,28+d,40,16,TEAL,3)+[[24,120],[42,130],[60,140],[34,134],[54,150],[68,130]].map(([a,b])=>c(x+a,b+d,4.500,OR,'stroke="none"')).join('')).join('')+ring(120,134,44,30)+ring(224,140,44,30)),
+glasses:()=>scene(c(108,86,42,W)+c(212,86,42,W)+c(108,86,42,'none',`style="stroke:${OR};stroke-width:8"`)+c(212,86,42,'none',`style="stroke:${OR};stroke-width:8"`)+l('M150 80q10-12 20 0M66 80L32 62M254 80l34-18',OR,7)+l('M88 76q6-14 20-18M192 76q6-14 20-18',MINT2,7)+l('M160 18v18M151 27h18M274 116v16M266 124h16',TEAL)+p('M128 144q32-12 64 0l-8 26h-48z',MINT2))
+};
+})();
+
+
+/* Lucide 스타일 인라인 아이콘 */
+const PATHS={
+volume:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/>',
+stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
+right:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+left:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+shield:'<path d="M20 13c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6c3 0 5.500-1.500 8-4 2.500 2.500 5 4 8 4z"/><path d="m9 12 2 2 4-4"/>',
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/>',
+chat:'<path d="M12 3C6.500 3 2 6.600 2 11c0 2.800 1.800 5.200 4.500 6.600L5.500 21l4-2.400c.8.200 1.600.3 2.500.3 5.500 0 10-3.500 10-7.900S17.500 3 12 3z" fill="currentColor"/>',
+copy:'<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',
+retry:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+door:'<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12h.01"/><path d="M13 4.6v16.100a1 1 0 0 1-1.200 1L5 20V5.600a2 2 0 0 1 1.500-2l4-1a2 2 0 0 1 2.500 2z"/>',
+sofa:'<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M4 18v2"/><path d="M20 18v2"/>',
+pot:'<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.900 6.800-.5-1.800a2 2 0 0 1 1.500-2.400l1.900-.5a2 2 0 0 1 2.400 1.500l.5 1.800"/>',
+shower:'<path d="m4 4 2.500 2.500"/><path d="M13.500 6.500a5 5 0 0 0-7 7"/><path d="M15 5 5 15"/><path d="M14 17h.01M10 16h.01M13 13h.01M16 10h.01M11 20h.01M17 14h.01M20 11h.01"/>',
+bed:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+bulb:'<path d="M15 14c.2-1 .7-1.700 1.500-2.500A5 5 0 0 0 18 8 6 6 0 0 0 6 8a5 5 0 0 0 1.500 3.500c.7.700 1.300 1.500 1.500 2.500"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+shirt:'<path d="M20.400 3.500 16 2a4 4 0 0 1-8 0L3.600 3.500a2 2 0 0 0-1.300 2.200l.6 3.500a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.100a1 1 0 0 0 1-.8l.6-3.500a2 2 0 0 0-1.300-2.200z"/>'
+};
+const icon=(n,size='1.3em')=>`<svg width="24" height="24" style="width:${size};height:${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n]}</svg>`;
+const AREA={'현관·계단':'door','현관·복도':'door','거실':'sofa','거실·침실':'sofa','주방':'pot','화장실':'shower','욕실·화장실':'shower','침실':'bed','조명':'bulb','의복':'shirt'};
+const PATTERN=`<svg class="pattern" viewBox="0 0 480 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"><circle cx="440" cy="400" r="110"/><circle cx="440" cy="400" r="90"/><circle cx="20" cy="130" r="80"/></g>
+<g fill="#fff" fill-opacity=".1"><circle cx="420" cy="140" r="34"/><circle cx="66" cy="420" r="22"/><circle cx="108" cy="452" r="12"/><rect x="300" y="78" width="78" height="30" rx="15" transform="rotate(-32 339 93)"/><rect x="-14" y="300" width="88" height="34" rx="17" transform="rotate(38 30 317)"/>
+<path d="M385 225l52 20v42c0 34-22 55-52 68-30-13-52-34-52-68v-42z"/></g></svg>`;
+
+const app=document.querySelector('#app'),shell=document.querySelector('.shell'),toast=document.querySelector('#status'),font=document.querySelector('#font');
+document.querySelector('#logo').innerHTML=`${icon('shield','1.5rem')}<span>우리 집 낙상 ZERO</span>`;
+const KEY='safe-care-zero-v3';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}};
+let saved=load(),mode=saved.mode==='full'?'full':'quick',answers=[],index=0,last=null,screen='home',advanceId=null,speaking=false,generation=0,toastId=null,learnBack='home';
+const SAFETY='진단·처방·약 용량 권고를 하지 않습니다. 응급 상황은 즉시 119에 연락하세요.';
+const EMERGENCY='응급 상황(심한 통증, 의식 저하 등)은 즉시 119에 연락하세요.';
+const INTRO='어르신과 가족이 함께 우리 집 낙상 위험요인을 쉽고 빠르게 확인하세요.';
+const EXERCISE='흔들리지 않는 의자에 앉아 양손으로 한쪽 허벅지 아래를 받치고 천천히 들어 올립니다. 반대쪽도 같은 방법으로 합니다. 의자에서 양발을 번갈아 가볍게 드는 운동도 할 수 있습니다.';
+const CAUTION='주변을 치우고 무리하지 마세요. 통증이나 어지럼이 있으면 멈추고, 건강 상태 때문에 운동이 어렵다면 시작 전 의료진과 상의하세요.';
+const TIPS=['통로의 물건과 전선을 치웁니다.','욕실과 주방의 물기를 바로 닦습니다.','밤에는 침대에서 화장실까지 가는 길을 밝게 합니다.'];
+
+const list=()=>DATA[mode];
+const modeName=()=>mode==='quick'?'간편 점검':'정밀 점검';
+const btn=(html,action,cls='',attr='')=>`<button type="button" class="${cls}" data-action="${action}" ${attr}>${html}</button>`;
+const voiceBtn=(label,cls='soft')=>btn(`${icon('volume')}<span>${label}</span>`,'voice',cls,`data-voice="${label}"`);
+function store(patch){saved={...saved,...patch};try{localStorage.setItem(KEY,JSON.stringify(saved));return true}catch{return false}}
+function notify(text=''){window.clearTimeout(toastId);toast.textContent=text;if(text)toastId=window.setTimeout(()=>{toast.textContent=''},4000)}
+function setFont(on){document.documentElement.classList.toggle('large',on);font.textContent=on?'보통 글씨':'글씨 크게';font.setAttribute('aria-pressed',String(on))}
+setFont(saved.large===true);
+font.onclick=()=>{const on=!document.documentElement.classList.contains('large');setFont(on);store({large:on})};
+
+function clearAdvance(){if(advanceId!==null){window.clearTimeout(advanceId);advanceId=null}}
+function stop(){generation++;if(window.speechSynthesis)window.speechSynthesis.cancel();speaking=false;const b=app.querySelector('[data-voice]');if(b)b.innerHTML=`${icon('volume')}<span>${b.dataset.voice}</span>`}
+function render(view,html){clearAdvance();stop();screen=view;notify();shell.setAttribute('data-view',view);app.innerHTML=html;if(view!=='home'){const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}
+
+function home(){render('home',`
+<section class="hero">${PATTERN}<div class="in">
+  <span class="badge">세이프케어 (Safe Care)</span>
+  <h1>오늘의 작은 점검,<br>내일의 안전한 걸음!</h1>
+  <p>${INTRO}</p>
+  <ol class="steps"><li>01. 공간 점검</li><li>02. 위험 확인</li><li>03. 개선 안내</li></ol>
+</div></section>
+<section class="card action">
+  <h2>점검 방식 선택</h2>
+  <div class="segment" role="group" aria-label="점검 방식">
+    ${btn('간편 점검<span>4개 공간·12문항</span>','quick','mode',`aria-pressed="${mode==='quick'}"`)}
+    ${btn('정밀 점검<span>7개 영역·21문항</span>','full','mode',`aria-pressed="${mode==='full'}"`)}
+  </div>
+  <div class="stack">${btn(`<span>안전 점검 시작</span>${icon('right')}`,'start','primary')}${voiceBtn('음성으로 설명 듣기')}</div>
+</section>
+<div class="after stack">${last?btn('최근 결과 보기','resume'):''}${btn('낙상 예방법과 운동 보기','learn','text-btn')}</div>
+<footer class="home-footer">
+  <p class="notice">${icon('shield','1.4rem')}<span>${SAFETY}</span></p>
+  <p>출처: <a href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=214" target="_blank" rel="noopener">질병관리청 국가건강정보포털 「낙상」</a>, <a href="https://www.kdca.go.kr/injury/" target="_blank" rel="noopener">국가손상정보포털</a>, <a href="https://www.cdc.gov/steadi/" target="_blank" rel="noopener">CDC STEADI</a></p>
+</footer>`)}
+
+/* 예시 그림: imageSrc가 있으면 그 이미지를, 없거나 못 불러오면 SVG를 보여줍니다 */
+const figure=x=>`<figure class="figure">${x.imageSrc?`<img src="${x.imageSrc}" alt="${x.title} 예시 그림" data-art="${x.illustration}">`:ART[x.illustration]()}<figcaption>예시 그림 · 주황색 부분을 살펴보세요</figcaption></figure>`;
+app.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.art)t.outerHTML=ART[t.dataset.art]()},true);
+
+function start(){answers=[];index=0;check()}
+function check(){const x=list()[index],pick=answers[index],n=list().length;render('check',`
+<div class="pad">
+  <div class="meta"><span class="chip">${icon(AREA[x.area])}${x.area}</span><span>${index+1} / ${n}</span></div>
+  <div class="bar" role="progressbar" aria-label="질문 진행률" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${index+1}"><i style="width:${(index+1)/n*100}%"></i></div>
+  <section class="card question">${figure(x)}<h1>${x.q}</h1>${voiceBtn('질문 읽어주기')}</section>
+  <div class="answers stack" role="group" aria-label="답변">
+    ${btn(`${icon('check')}<span>네, 안전해요</span>`,'yes','yes',`aria-pressed="${pick==='yes'}"`)}
+    ${btn(`${icon('alert')}<span>아니오, 개선이 필요해요</span>`,'no','no',`aria-pressed="${pick==='no'}"`)}
+    ${btn('해당 없음','na','na',`aria-pressed="${pick==='na'}"`)}
+  </div>
+  <nav class="move" aria-label="질문 이동">
+    ${btn(`${icon('left')}<span>${index?'이전':'처음'}</span>`,'prev')}
+    ${btn(`<span>${index===n-1?'결과 보기':'다음'}</span>${icon('right')}`,'next','forward',pick?'':'disabled')}
+  </nav>
+</div>`)}
+function select(value){clearAdvance();stop();answers[index]=value;for(const b of app.querySelectorAll('.answers button'))b.setAttribute('aria-pressed',String(b.dataset.action===value));app.querySelector('[data-action=next]').disabled=false;const at=index;advanceId=window.setTimeout(()=>{advanceId=null;if(screen==='check'&&index===at)next()},350)}
+function today(){const d=new Date();return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`}
+let checkedDate='';
+function next(){clearAdvance();if(!answers[index])return;if(index<list().length-1){index++;check();return}last={mode,answers:[...answers],date:today()};const ok=store({last});checkedDate=last.date;result();if(!ok)notify('이 브라우저에서는 점검 기록을 저장할 수 없습니다.')}
+const valid=z=>z&&DATA[z.mode]&&Array.isArray(z.answers)&&z.answers.length===DATA[z.mode].length&&z.answers.every(v=>['yes','no','na'].includes(v));
+if(valid(saved.last))last=saved.last;
+
+function stats(){return {all:list().length,safe:answers.filter(a=>a==='yes').length,skip:answers.filter(a=>a==='na').length,issues:list().filter((x,i)=>answers[i]==='no')}}
+const isDone=x=>saved.done?.[x.id]===true;
+function progressNote(){const s=stats();return s.issues.length?`개선 필요 ${s.issues.length}개 중 ${s.issues.filter(isDone).length}개 개선 완료`:'개선이 필요한 답변이 없었습니다.'}
+function result(){const s=stats();const cards=s.issues.map(x=>`
+<article class="card issue">
+  <span class="chip">${icon(AREA[x.area])}${x.area}</span>
+  <h3>${x.title}</h3>
+  <p class="why"><b>위험한 이유</b>${x.why}</p>
+  <p class="fix"><b>개선 방법</b>${x.fix}</p>
+  <span class="source">출처: ${x.source}</span>
+  <label class="done"><input type="checkbox" data-id="${x.id}" ${isDone(x)?'checked':''}><span>개선 완료</span></label>
+</article>`).join('');
+render('result',`
+<section class="summary">
+  <span class="badge">${modeName()}</span>
+  <h1>우리 집 점검 결과</h1>
+  <div class="counts"><div><strong>${s.all}</strong>총 점검 항목</div><div class="ok"><strong>${s.safe}</strong>안전</div><div class="bad"><strong>${s.issues.length}</strong>개선 필요</div></div>
+  ${s.skip?`<p>해당 없음 ${s.skip}개</p>`:''}
+  <p class="progress" id="doneCount" aria-live="polite">${progressNote()}</p>
+  <p>점검 결과가 낙상 위험이 없음을 보장하지 않습니다.</p>
+</section>
+<div class="pad">
+  ${cards?`<h2 class="section-title">이렇게 바꿔 보세요</h2>${cards}`:'<p class="card issue">이번 점검에서 개선이 필요한 답변은 없었습니다.</p>'}
+  <div class="stack">
+    ${btn(`${icon('chat','1.5rem')}<span>카카오톡으로 결과 공유하기</span>`,'share','kakao')}
+    ${voiceBtn('전체 결과 음성 안내')}
+    ${btn(`${icon('copy')}<span>가족에게 공유할 내용 복사하기</span>`,'copy')}
+    ${btn(`${icon('retry')}<span>처음부터 다시 점검하기</span>`,'restart')}
+    ${btn('낙상 예방법과 운동 보기','learn','text-btn')}
+  </div>
+  <p class="emergency">${EMERGENCY}</p>
+</div>`)}
+
+function learn(){learnBack=screen;render('learn',`
+<div class="pad learn">
+  <h1>낙상 예방 알아보기</h1>
+  ${voiceBtn('예방 안내 듣기')}
+  <section class="card"><h2>실내 예방법</h2><ul>${TIPS.map(t=>`<li>${t}</li>`).join('')}</ul></section>
+  <section class="card"><h2>의자에 앉아서 하는 운동</h2><p>${EXERCISE}</p><p class="emergency">${CAUTION}</p><p style="margin-top:12px"><a href="https://www.kdca.go.kr/bbs/kdca/47/218710/artclView.do?layout=" target="_blank" rel="noopener">질병관리청 기초 운동 영상 보기</a></p></section>
+  ${btn(learnBack==='result'?'결과로 돌아가기':'시작 화면으로','learnBack')}
+</div>`)}
+
+function resultParts(){const s=stats();return [`우리 집 낙상 ZERO, ${modeName()} 결과. 총 ${s.all}개, 안전 ${s.safe}개, 개선 필요 ${s.issues.length}개, 해당 없음 ${s.skip}개.`,...s.issues.map(x=>`${x.area}, ${x.title}${isDone(x)?' (개선 완료)':''}. 위험한 이유: ${x.why} 개선 방법: ${x.fix}`),EMERGENCY]}
+
+/* 음성 안내 */
+const synth=window.speechSynthesis;let voices=[];
+function refreshVoices(){if(synth)voices=synth.getVoices()||[]}
+if(synth){refreshVoices();if(typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',refreshVoices);else synth.onvoiceschanged=refreshVoices}
+function preferredVoice(){refreshVoices();const ko=voices.filter(v=>v.lang.toLowerCase().startsWith('ko'));return ko.find(v=>/sun-?\s*hi|natural/i.test(v.name))||ko.find(v=>/google/i.test(v.name))||ko.find(v=>/yuna/i.test(v.name))||ko.find(v=>/^ko[-_]kr$/i.test(v.lang))||ko[0]}
+function speechText(){
+  if(screen==='home')return ['우리 집 낙상 ZERO. 오늘의 작은 점검, 내일의 안전한 걸음!',INTRO,`지금은 ${modeName()}을 선택했습니다. 안전 점검 시작 버튼을 눌러 주세요.`,SAFETY];
+  if(screen==='check')return [`${list()[index].area}, ${index+1}번째 질문. ${list()[index].q}`,'네, 아니오, 또는 해당 없음을 누르면 다음 질문으로 넘어갑니다.'];
+  if(screen==='result')return resultParts();
+  return ['실내 낙상 예방법.',...TIPS,'의자에 앉아서 하는 운동.',EXERCISE,CAUTION];
+}
+function speech(){
+  if(speaking){stop();return}
+  if(!synth||!window.SpeechSynthesisUtterance){notify('이 브라우저에서는 음성 안내를 사용할 수 없습니다.');return}
+  stop();notify();
+  /* 긴 글이 중간에 끊기지 않도록 문장 단위로 읽습니다 */
+  const parts=speechText().flatMap(t=>t.match(/[^.!?]+[.!?]*/g)).map(t=>t.trim()).filter(Boolean);
+  const token=++generation,b=app.querySelector('[data-voice]');speaking=true;b.innerHTML=`${icon('stop')}<span>음성 멈추기</span>`;let j=0;
+  const read=()=>{if(token!==generation)return;if(j===parts.length){stop();return}const u=new SpeechSynthesisUtterance(parts[j++]);u.lang='ko-KR';u.rate=0.88;u.pitch=1.0;u.volume=1.0;const v=preferredVoice();if(v)u.voice=v;u.onend=read;u.onerror=()=>{if(token===generation){stop();notify('음성을 재생하지 못했습니다. 기기의 음성 설정을 확인해 주세요.')}};synth.speak(u)};
+  read();
+}
+
+/* 결과 공유 */
+function shareText(){
+  const s=stats(),areas=[...new Set(s.issues.map(x=>x.area))];
+  const detail=areas.map(area=>`■ ${area}\n`+s.issues.filter(x=>x.area===area).map(x=>`- ${x.title}${isDone(x)?' (개선 완료)':''}\n  → ${x.fix}`).join('\n')).join('\n\n');
+  return [`[우리 집 낙상 ZERO] ${modeName()} 결과`,`${checkedDate?`점검일: ${checkedDate}\n`:''}안전 ${s.safe}개 · 개선 필요 ${s.issues.length}개${s.skip?` · 해당 없음 ${s.skip}개`:''}`,detail||'개선이 필요한 답변은 없었습니다.',EMERGENCY].join('\n\n');
+}
+const appLink=()=>/^https?:$/.test(window.location?.protocol)?window.location.href.split('#')[0]:'';
+const withLink=text=>appLink()?`${text}\n\n앱 열기: ${appLink()}`:text;
+async function copyText(text,message){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch{}
+  let box=document.querySelector('#copybox');
+  if(!box){box=document.createElement('textarea');box.id='copybox';box.readOnly=true;box.setAttribute('aria-label','복사할 점검 결과');box.hidden=true;app.querySelector('[data-action=copy]').parentElement.append(box)}
+  box.value=text;
+  if(ok){box.hidden=true;notify(message);return}
+  box.hidden=false;box.focus();box.select();
+  try{ok=document.execCommand('copy')}catch{}
+  if(ok){box.hidden=true;notify(message)}else notify('자동 복사가 안 됩니다. 아래 선택된 글을 길게 눌러 복사해 주세요.');
+}
+const copy=()=>copyText(withLink(shareText()),'복사했습니다. 가족 카카오톡 채팅방에 붙여넣으세요.');
+const isPhone=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+async function share(){
+  stop();
+  if(isPhone()&&navigator.share){
+    const data={title:'우리 집 낙상 ZERO 점검 결과',text:shareText()};
+    if(appLink())data.url=appLink();
+    try{await navigator.share(data);return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  await copyText(withLink(shareText()),'결과가 복사되었습니다. 카카오톡 대화창에 붙여넣기(Ctrl+V) 해주세요!');
+}
+
+app.addEventListener('change',e=>{const t=e.target;if(!t.matches('input[data-id]'))return;const ok=store({done:{...saved.done,[t.dataset.id]:t.checked}});document.querySelector('#doneCount').textContent=progressNote();if(!ok)notify('이 브라우저에서는 개선 완료 상태를 저장할 수 없습니다.')});
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action;
+  if(a==='quick'||a==='full'){stop();mode=a;store({mode});for(const node of app.querySelectorAll('.mode'))node.setAttribute('aria-pressed',String(node.dataset.action===a));return}
+  if(a==='yes'||a==='no'||a==='na'){select(a);return}
+  if(a==='start')start();
+  else if(a==='next')next();
+  else if(a==='prev'){if(index){index--;check()}else home()}
+  else if(a==='voice')speech();
+  else if(a==='resume'&&last){mode=last.mode;answers=[...last.answers];checkedDate=last.date||'';result()}
+  else if(a==='copy')copy();
+  else if(a==='share')share();
+  else if(a==='restart')home();
+  else if(a==='learn')learn();
+  else if(a==='learnBack')learnBack==='result'?result():home();
+});
+home();
+</script>
+</body>
+</html>
